@@ -77,7 +77,7 @@ In `launch.json` you can compose everything :
     ]
 ```
 
-#Javascript unittests
+# Javascript unittests
 
 In order to be integrated in visual code, it needs to use jest to run tests: https://github.com/mlflow/mlflow/pull/2597
 
