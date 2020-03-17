@@ -83,5 +83,22 @@ In order to be integrated in visual code, it needs to use jest to run tests: htt
 
 Then install jest extension: https://github.com/jest-community/vscode-jest
 
-And add this config in vscode: `"jest.pathToJest": "node_modules/.bin/jest"`  (seems required for linux...) 
+And add this config in vscode: `"jest.rootPath": "mlflow/server/js"` 
 
+To be able to launch tests in debugger add this config in your launch.json
+
+```yaml
+{
+            "type": "node",
+            "name": "vscode-jest-tests",
+            "request": "launch",
+            "program": "${workspaceFolder}/mlflow/server/js/node_modules/.bin/jest",
+            "args": [
+                "--runInBand"
+            ],
+            "cwd": "${workspaceFolder}/mlflow/server/js",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "disableOptimisticBPs": true
+        }
+```
